@@ -1,0 +1,52 @@
+<h1>CATÁLOGO DE ESTADOS</h1>
+
+<p>Total de estados: {{ estados.length }}</p>
+
+<input
+  type="text"
+  placeholder="Nombre del Estado"
+  [(ngModel)]="nuevoEstado">
+
+<button (click)="agregarEstado()">
+  Agregar
+</button>
+
+<br><br>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+
+<tbody>
+
+  @for (estado of estados; track $index) {
+
+    <tr>
+
+      <td>{{ estado.idEstado }}</td>
+
+      <td>{{ estado.nombre }}</td>
+
+      <td>
+
+        <button (click)="editarEstado(estado)">
+          Editar
+        </button>
+        
+        <button (click)="eliminarEstado(estado.idEstado)">
+         Eliminar
+        </button>
+
+      </td>
+
+    </tr>
+
+  }
+
+</tbody>
+</table>

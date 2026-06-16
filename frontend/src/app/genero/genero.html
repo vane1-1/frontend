@@ -1,0 +1,53 @@
+<h1>CATÁLOGO DE GÉNERO</h1>
+
+<p>Total de géneros: {{ generos.length }}</p>
+
+<input
+  type="text"
+  placeholder="Género"
+  [(ngModel)]="nuevoGenero">
+
+<button (click)="agregarGenero()">
+  Agregar
+</button>
+
+<br><br>
+
+<table border="1">
+
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Género</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+    @for (genero of generos; track $index) {
+
+      <tr>
+
+        <td>{{ genero.idGenero }}</td>
+        <td>{{ genero.genero }}</td>
+
+        <td>
+
+          <button (click)="editarGenero(genero)">
+            Editar
+          </button>
+
+          <button (click)="eliminarGenero(genero.idGenero)">
+            Eliminar
+          </button>
+
+        </td>
+
+      </tr>
+
+    }
+
+  </tbody>
+
+</table>
